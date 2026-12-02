@@ -1,0 +1,36 @@
+# Reason: no root in the sandbox; run the agent code under Landlock (no /tests, no /logs) instead of runuser to uid 1001.
+--- a/test_state.py
++++ b/test_state.py
+@@ -81,15 +81,13 @@
+         else:
+             child.unlink()
+     shutil.copytree(ARTIFACT_DIR, CANDIDATE_DIR, symlinks=True, dirs_exist_ok=True)
+-    os.chown(CANDIDATE_DIR, 0, 0)
+-    os.chmod(CANDIDATE_DIR, 0o755)
++    os.chmod(CANDIDATE_DIR, 0o755)  # arh: no chown to root (not root); Landlock makes it read-only
+     for dirpath, dirnames, filenames in os.walk(CANDIDATE_DIR):
+         for name in dirnames + filenames:
+             p = Path(dirpath) / name
+             if os.path.islink(p):
+                 continue
+-            os.chown(p, 0, 0)
+-            os.chmod(p, 0o755 if p.is_dir() else 0o644)
++            os.chmod(p, 0o755 if p.is_dir() else 0o644)  # arh: no chown to root
+     entry = CANDIDATE_DIR / ENTRY_NAME
+     if not entry.is_file():
+         info["note"] = f"{ARTIFACT_DIR / ENTRY_NAME} is missing"
+@@ -130,11 +128,11 @@
+         )
+         for p in (work, work / "points.npy", work / "args.json"):
+             os.chmod(p, 0o755 if p.is_dir() else 0o644)
+-        os.chown(work, AGENT_UID, AGENT_GID)
+-
++        # arh: no root in the sandbox, so no uid drop; the child runs under Landlock (the harness's landlock.py):
++        # read access to the candidate and the runner, write access to its work dir (no /tests, no /logs).
+         cmd = [
+             TASKSET, "-c", str(cpu),
+-            RUNUSER, "-u", "agent", "--",
++            PY, "/opt/arh/landlock.py", "--ro", str(CANDIDATE_DIR), "--ro", RUNNER, "--rw", str(work), "--",
+             PY, RUNNER, str(work), str(CANDIDATE_DIR),
+         ]
+         hard = TIME_BUDGET_S + KILL_GRACE_S

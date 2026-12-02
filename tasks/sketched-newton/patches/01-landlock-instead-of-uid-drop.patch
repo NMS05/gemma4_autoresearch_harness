@@ -1,0 +1,27 @@
+# Reason: no root in the sandbox; run the agent code under Landlock (no /tests, no /logs) instead of Popen(user=1001).
+--- a/grader_core.py
++++ b/grader_core.py
+@@ -84,9 +84,11 @@
+     """
+     py = sys.executable
+     script = str(workdir / "run_one.py")
+-    argv = [py, script, "--workdir", str(workdir)]
+-    kwargs = dict(cwd=str(workdir / "out"), start_new_session=True,
+-                  user=RUN_AS_UID, group=RUN_AS_UID, env={
++    # arh: no root in the sandbox, so no uid drop; the child runs under Landlock (the harness's landlock.py):
++    # read access to its own work dir, write access to work/out only (no /tests, no /logs).
++    argv = [py, "/opt/arh/landlock.py", "--ro", str(workdir), "--rw", str(workdir / "out"), "--",
++            py, script, "--workdir", str(workdir)]
++    kwargs = dict(cwd=str(workdir / "out"), start_new_session=True, env={
+                       "PATH": "/usr/local/bin:/usr/bin:/bin",
+                       "HOME": str(workdir / "out"), "TMPDIR": str(workdir / "out"),
+                       "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1",
+@@ -138,7 +140,7 @@
+         for p in [work] + list(work.rglob("*")):
+             os.chmod(p, 0o755 if p.is_dir() else 0o644)
+         (work / "out").mkdir()
+-        os.chown(work / "out", RUN_AS_UID, RUN_AS_UID)
++        # arh: no chown to the agent uid (not root); Landlock grants the child write access to out/
+         os.chmod(work / "out", 0o700)
+ 
+         rc, err = _launch(work, timeout_s)

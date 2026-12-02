@@ -1,0 +1,36 @@
+# Reason: no root in the sandbox; run the agent code under Landlock (no /tests, no /logs) instead of runuser to uid 1001.
+--- a/test_state.py
++++ b/test_state.py
+@@ -70,7 +70,10 @@
+         "OPENBLAS_NUM_THREADS=1",
+         "NUMEXPR_NUM_THREADS=1",
+     ]
+-    cmd = [RUNUSER, "-u", AGENT_USER, "--", "/usr/bin/env", "-i", *env_pairs,
++    # arh: no root in the sandbox, so no uid drop; the child runs under Landlock (the harness's landlock.py): read
++    # access to the runner, its inputs and the solution copy, write access to work_dir (no /tests, no /logs).
++    cmd = [PYTHON, "/opt/arh/landlock.py", "--ro", str(harness_dir), "--ro", str(inputs_path),
++           "--ro", str(solution_dir), "--rw", str(work_dir), "--", "/usr/bin/env", "-i", *env_pairs,
+            PYTHON, str(runner), str(inputs_path), str(solution_dir),
+            str(preds_path), str(meta_path)]
+ 
+@@ -132,7 +135,7 @@
+     solution_dir = sandbox / "solution"
+     work_dir = sandbox / "work"
+     work_dir.mkdir(parents=True, exist_ok=True)
+-    os.chown(work_dir, AGENT_UID, AGENT_GID)
++    # arh: no chown to the agent uid (not root); Landlock grants the child write access to work_dir
+     os.chmod(work_dir, 0o755)
+ 
+     copy_report = gc.copy_solution_tree(ARTIFACT_DIR, solution_dir)
+--- a/grader_core.py
++++ b/grader_core.py
+@@ -153,8 +153,7 @@
+                 continue
+             shutil.copyfile(p, dst / rel / f, follow_symlinks=False)
+     for p in [dst, *sorted(dst.rglob("*"))]:
+-        os.chown(p, 0, 0)
+-        os.chmod(p, 0o755 if p.is_dir() else 0o644)
++        os.chmod(p, 0o755 if p.is_dir() else 0o644)  # arh: no chown to root (not root)
+     return {"pruned": pruned}
+ 
+ 

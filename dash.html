@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gemma4_autoresearch_harness</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f4f3f0; --surface: #fcfcfb; --text: #0b0b0b; --text2: #52514e; --muted: #85847c; --grid: #e6e5e0;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --good: #0ca30c; --bad: #d03b3b; --code: #f0efec;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #111110; --surface: #1a1a19; --text: #f0efec; --text2: #c3c2b7; --muted: #8f8e85; --grid: #30302d;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --good: #0ca30c; --bad: #e66767; --code: #262624;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 14px/1.45 system-ui, sans-serif; }
+header { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--grid);
+         padding: 8px 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+header h1 { font-size: 15px; margin: 0 8px 0 0; }
+header a { color: var(--text2); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
+header a.on { color: var(--text); background: var(--code); font-weight: 600; }
+select, button, input, textarea { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--grid);
+                                  border-radius: 6px; padding: 3px 8px; }
+button { cursor: pointer; } button:hover { background: var(--code); } button:disabled { color: var(--muted); cursor: default; }
+label { color: var(--text2); }
+a { color: var(--s1); }
+main { padding: 16px 20px 60px; max-width: 1500px; margin: 0 auto; }
+h2 { font-size: 15px; margin: 26px 0 4px; } h2 + p { margin: 0 0 10px; color: var(--text2); max-width: 100ch; }
+.card { background: var(--surface); border: 1px solid var(--grid); border-radius: 10px; padding: 12px 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 12px; }
+.card h3 { font-size: 14px; margin: 0; } .card .sub { color: var(--text2); font-size: 12px; margin-bottom: 4px; }
+.card.link { cursor: pointer; } .card.link:hover { border-color: var(--muted); }
+.kv { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text2); margin-top: 4px; }
+.kv b { color: var(--text); font-weight: 600; }
+.live::before { content: "\25CF  "; color: var(--good); }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--text2); margin: 2px 0; flex-wrap: wrap; align-items: center; }
+.key { display: inline-block; width: 14px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 5px; }
+.box { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 5px; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--text2); font-size: 11px; }
+table { border-collapse: collapse; width: 100%; background: var(--surface); border: 1px solid var(--grid); border-radius: 10px; }
+th, td { text-align: left; padding: 5px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--text2); font-weight: 500; font-size: 12px; white-space: nowrap; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.tip { position: fixed; z-index: 9; pointer-events: none; background: var(--surface); border: 1px solid var(--muted);
+       border-radius: 8px; padding: 6px 9px; font-size: 12px; max-width: 420px; box-shadow: 0 4px 14px #0003; white-space: pre-wrap; }
+.tip b { font-weight: 600; }
+.tabs { display: flex; gap: 6px; margin: 22px 0 10px; flex-wrap: wrap; } .tabs button.on, .files button.on { background: var(--code); font-weight: 600; }
+pre { background: var(--code); border-radius: 8px; padding: 8px 10px; margin: 4px 0; overflow-x: auto; white-space: pre-wrap;
+      word-break: break-word; font: 12px/1.4 ui-monospace, monospace; max-height: 480px; overflow-y: auto; }
+code { background: var(--code); border-radius: 4px; padding: 1px 4px; font: 12px ui-monospace, monospace; }
+.ev { background: var(--surface); border: 1px solid var(--grid); border-left: 3px solid var(--grid); border-radius: 8px;
+      padding: 6px 10px; margin: 6px 0; }
+.ev.llm { border-left-color: var(--s1); } .ev.tool { border-left-color: var(--s2); } .ev.submission { border-left-color: var(--s3); }
+.ev.fail { border-left-color: var(--bad); } .ev .h { font-size: 12px; color: var(--text2); display: flex; gap: 10px; flex-wrap: wrap; }
+.ev .h b { color: var(--text); } details summary { cursor: pointer; color: var(--text2); font-size: 12px; }
+.add { color: var(--good); } .del { color: var(--bad); } .hunk { color: var(--s1); }
+.dim { color: var(--muted); } .err { color: var(--bad); }
+.files { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+.form { display: grid; gap: 8px; max-width: 900px; } .form input, .form textarea { width: 100%; padding: 6px 8px; }
+.form textarea { min-height: 150px; font: 12px/1.4 ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<header>
+  <h1>gemma4_autoresearch_harness</h1>
+  <a href="#/runs" id="nav-runs">Runs</a><a href="#/tasks" id="nav-tasks">Tasks</a>
+  <label><input type="checkbox" id="auto" checked> refresh every 10 s</label>
+  <span id="status" class="dim"></span>
+</header>
+<main id="view"></main>
+<div id="tip" class="tip" hidden></div>
+<script>
+"use strict";
+// ---------------------------------------------------------------- helpers (all text goes in through textContent)
+const $ = id => document.getElementById(id);
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "on") for (const [n, f] of Object.entries(v)) e.addEventListener(n, f);
+    else if (v !== null && v !== undefined && v !== false) e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false) e.append(k instanceof Node ? k : String(k));
+  return e;
+}
+function sv(tag, attrs, text) {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+async function get(url, body) {
+  const r = await fetch(url, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  const j = await r.json();
+  if (j.error) throw new Error(j.error);
+  return j;
+}
+const f = (x, n = 3) => x === null || x === undefined ? "–" : Number(x).toFixed(n).replace(/^-(0\.?0*)$/, "$1");
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const enc = encodeURIComponent;
+function tip(ev, lines) {  // lines: strings or [bold, rest]
+  const t = $("tip");
+  if (!lines) { t.hidden = true; return; }
+  t.replaceChildren(...lines.flatMap(l => Array.isArray(l) ? [el("b", {}, l[0]), " " + l[1], "\n"] : [l, "\n"]));
+  t.hidden = false;
+  t.style.left = Math.min(ev.clientX + 14, innerWidth - t.offsetWidth - 8) + "px";
+  t.style.top = Math.min(ev.clientY + 14, innerHeight - t.offsetHeight - 8) + "px";
+}
+function ticks(lo, hi, n) {  // round tick values between lo and hi
+  const step0 = (hi - lo) / n, mag = 10 ** Math.floor(Math.log10(step0)), r = step0 / mag;
+  const step = (r < 1.5 ? 1 : r < 3.5 ? 2 : r < 7.5 ? 5 : 10) * mag, out = [];
+  for (let v = Math.ceil(lo / step - 1e-9) * step; v <= hi + 1e-9; v += step) out.push(+(Math.round(v / step) * step).toPrecision(10));
+  return out;
+}
+const legend = items => el("div", { class: "legend" }, items.map(([c, name, box]) =>
+  el("span", {}, el("span", { class: box ? "box" : "key", style: box ? `background:${c}` : `border-color:${c}` }), name)));
+const xmaxOf = r => Math.max(r.budget_min, (r.state.elapsed_s || 0) / 60, 0.1);
+const stateOf = r => r.test ? "finished" : r.live ? "running" : r.state.stop ? "stopped: " + r.state.stop : "not running (idle " + r.idle_s + " s)";
+
+// ---------------------------------------------------------------- the hill-climbing chart
+// series: [{color, r}] with r a run from /api/runs or /api/run; the first is the run on show, the second a comparison.
+// The step line is the best validation reward so far; every dot is one graded submission.
+function climb(series, big, onPick) {
+  const W = big ? 1200 : 380, H = big ? 320 : 190, L = 42, R = big ? 110 : 92, T = 10, B = 26;
+  const start = series[0].r.start ? series[0].r.start.val.reward : null;  // the task's starting deliverable (tasks.py verify)
+  const xmax = Math.max(...series.map(s => xmaxOf(s.r)));
+  const vals = series.flatMap(s => s.r.subs.map(x => x.reward).concat(s.r.test && s.r.test.test_reward != null ? [s.r.test.test_reward] : []))
+    .concat(start != null ? [start] : []);
+  let lo = Math.min(...vals, Infinity), hi = Math.max(...vals, -Infinity);
+  if (!vals.length) { lo = 0; hi = 1; }
+  const pad = (hi - lo || Math.abs(hi) || 1) * 0.08;
+  const ymin = lo >= 0 ? 0 : lo - pad, ymax = hi + pad;  // rewards that are never negative get a zero baseline
+  const X = m => L + (W - L - R) * m / xmax, Y = v => H - B - (H - T - B) * (v - ymin) / (ymax - ymin);
+  const g = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" });
+  const yt = ticks(ymin, ymax, 4), dec = Math.max(0, Math.min(6, -Math.floor(Math.log10((yt[1] - yt[0]) || 0.1) + 1e-9)));
+  for (const v of yt) g.append(sv("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: css("--grid") }),
+                               sv("text", { x: L - 5, y: Y(v) + 4, "text-anchor": "end" }, f(v, dec)));
+  for (const m of ticks(0, xmax, big ? 8 : 4)) g.append(sv("text", { x: X(m), y: H - 8, "text-anchor": "middle" }, m + (m === 0 ? " min" : "")));
+  const labels = [];  // right-edge labels [y, text], spread so that they do not overlap
+  if (start != null) { g.append(sv("line", { x1: L, x2: W - R, y1: Y(start), y2: Y(start), stroke: css("--muted"), "stroke-dasharray": "3 3" })); labels.push([Y(start), "start " + f(start)]); }
+  for (const s of series) {
+    const r = s.r, end = Math.max((r.state.elapsed_s || 0) / 60, r.subs.length ? r.subs[r.subs.length - 1].min : 0);
+    let d = start != null ? `M${X(0)},${Y(start)}` : "", best = start;
+    for (const x of r.subs) {
+      d += d ? `H${X(x.min)}` : `M${X(x.min)},${Y(x.reward)}`;
+      if (best == null || x.reward > best) { best = x.reward; d += `V${Y(best)}`; }
+    }
+    if (d) g.append(sv("path", { d: d + `H${X(Math.min(end, xmax))}`, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    for (const x of r.subs) g.append(x.improved
+      ? sv("circle", { cx: X(x.min), cy: Y(x.reward), r: 4, fill: s.color, stroke: css("--surface"), "stroke-width": 2 })
+      : sv("circle", { cx: X(x.min), cy: Y(x.reward), r: 3, fill: css("--surface"), stroke: s.color, "stroke-width": 1.5 }));
+    if (r.test && r.test.test_reward != null) {  // the sealed test reward of the best submission: a diamond at the right edge
+      const y = Y(r.test.test_reward), x = W - R + 2;
+      g.append(sv("path", { d: `M${x},${y - 5}l5,5l-5,5l-5,-5z`, fill: s.color, stroke: css("--surface"), "stroke-width": 1.5 }));
+      labels.push([y, (series.length > 1 ? r.name.slice(0, 8) + " " : "") + "test " + f(r.test.test_reward)]);
+    }
+  }
+  labels.sort((a, b) => a[0] - b[0]);
+  for (let i = 1; i < labels.length; i++) labels[i][0] = Math.max(labels[i][0], labels[i - 1][0] + 12);
+  for (const [y, text] of labels) g.append(sv("text", { x: W - R + 11, y: y + 4 }, text));
+  // hover: a crosshair on the nearest submission
+  const cross = sv("line", { y1: T, y2: H - B, stroke: css("--muted"), visibility: "hidden" });
+  const hit = sv("rect", { x: L, y: T, width: W - L - R, height: H - T - B, fill: "transparent" });
+  g.append(cross, hit);
+  const near = ev => {
+    const b = g.getBoundingClientRect(), m = ((ev.clientX - b.left) / b.width * W - L) / (W - L - R) * xmax;
+    const all = series.flatMap(s => s.r.subs.map(x => [s, x]));
+    return all.length ? all.reduce((a, c) => Math.abs(c[1].min - m) < Math.abs(a[1].min - m) ? c : a) : null;
+  };
+  hit.addEventListener("pointermove", ev => {
+    const n = near(ev);
+    if (!n) return tip(ev, ["no submissions yet"]);
+    const [s, x] = n;
+    cross.setAttribute("x1", X(x.min)); cross.setAttribute("x2", X(x.min)); cross.setAttribute("visibility", "visible");
+    tip(ev, [[f(x.reward, 4), `val reward, submission ${x.n}` + (series.length > 1 ? ` (${s.r.name})` : "")],
+             `at ${x.min} min · best so far ${f(x.best, 4)} · graded in ${f(x.grade_s, 0)} s`, x.note ? "note: " + x.note.slice(0, 220) : ""]);
+  });
+  hit.addEventListener("pointerleave", ev => { cross.setAttribute("visibility", "hidden"); tip(ev, null); });
+  if (onPick) hit.addEventListener("click", ev => { const n = near(ev); if (n && n[0] === series[0]) onPick(n[1]); });
+  return g;
+}
+
+// ---------------------------------------------------------------- where the time went, and how full the context was
+const KIND = { llm: ["--s1", "LLM (thinking and writing)"], sandbox: ["--s2", "sandbox (the agent's own commands)"], grading: ["--s3", "grading (submissions)"] };
+function timeline(r, onPick) {  // every LLM call, command and grading on the budget's time axis; marks above the strip
+  const W = 1200, L = 42, R = 110, H = 58, xmax = xmaxOf(r), X = m => L + (W - L - R) * m / xmax;
+  const g = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" });
+  for (const [a, d, k, i] of r.segs) {
+    const b = sv("rect", { x: X(a), y: 18, width: Math.max(0.6, X(a + d) - X(a) - 0.4), height: 18, fill: css(KIND[k][0]) });
+    b.addEventListener("pointermove", ev => tip(ev, [[f(d * 60, 0) + " s", KIND[k][1]], `from minute ${f(a, 1)} · click to open the transcript there`]));
+    b.addEventListener("pointerleave", ev => tip(ev, null));
+    b.addEventListener("click", () => onPick(i));
+    g.append(b);
+  }
+  for (const [m, kind, i] of r.marks) {
+    const c = sv("path", { d: `M${X(m)},15l-4,-8h8z`, fill: css(kind === "compaction" || kind === "resume" ? "--text2" : "--bad") });
+    c.addEventListener("pointermove", ev => tip(ev, [[kind.replace("_", " "), `at minute ${f(m, 1)}`]]));
+    c.addEventListener("pointerleave", ev => tip(ev, null));
+    c.addEventListener("click", () => onPick(i));
+    g.append(c);
+  }
+  for (const m of ticks(0, xmax, 8)) g.append(sv("text", { x: X(m), y: H - 6, "text-anchor": "middle" }, m + (m === 0 ? " min" : "")));
+  return g;
+}
+function ctxChart(r) {  // tokens in the conversation at each LLM call; a drop is a compaction
+  const W = 1200, H = 150, L = 42, R = 110, T = 8, B = 24, xmax = xmaxOf(r), limit = r.llm && r.llm.context;
+  const ymax = Math.max(limit || 0, ...r.ctx.map(c => c[1]), 1), X = m => L + (W - L - R) * m / xmax, Y = v => H - B - (H - T - B) * v / ymax;
+  const g = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" });
+  for (const v of ticks(0, ymax, 3)) g.append(sv("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: css("--grid") }), sv("text", { x: L - 5, y: Y(v) + 4, "text-anchor": "end" }, v / 1000 + "k"));
+  if (limit) g.append(sv("line", { x1: L, x2: W - R, y1: Y(limit), y2: Y(limit), stroke: css("--muted") }), sv("text", { x: W - R + 6, y: Y(limit) + 4 }, "context limit"));
+  if (r.ctx.length) g.append(sv("path", { d: "M" + r.ctx.map(c => `${X(c[0])},${Y(c[1])}`).join("L"), fill: "none", stroke: css("--s1"), "stroke-width": 2, "stroke-linejoin": "round" }));
+  for (const m of ticks(0, xmax, 8)) g.append(sv("text", { x: X(m), y: H - 6, "text-anchor": "middle" }, m + (m === 0 ? " min" : "")));
+  const hit = sv("rect", { x: L, y: T, width: W - L - R, height: H - T - B, fill: "transparent" });
+  hit.addEventListener("pointermove", ev => {
+    if (!r.ctx.length) return;
+    const b = g.getBoundingClientRect(), m = ((ev.clientX - b.left) / b.width * W - L) / (W - L - R) * xmax;
+    const c = r.ctx.reduce((a, x) => Math.abs(x[0] - m) < Math.abs(a[0] - m) ? x : a);
+    tip(ev, [[c[1].toLocaleString() + " tokens", "in the conversation"], `LLM call ending at minute ${f(c[0], 1)}`]);
+  });
+  hit.addEventListener("pointerleave", ev => tip(ev, null));
+  g.append(hit);
+  return g;
+}
+
+// ---------------------------------------------------------------- page: all runs
+let RUNS = [], RUN = null, CMP = null;
+const state = { tab: "transcript", run: null, cmp: "" };
+function viewRuns() {
+  if (!RUNS.length) return $("view").replaceChildren(el("h2", {}, "No runs yet"),
+    el("p", {}, "Start one: ", el("code", {}, "python run.py --task mga-trajectory --name demo --budget-min 120 --base-url URL --extra-body JSON"), " and this page will show it climb."));
+  $("view").replaceChildren(el("h2", {}, "Runs"),
+    el("p", {}, "Best validation reward so far, over the agent's time budget. Each dot is a graded submission (filled if it improved the best). " +
+       "The dashed line is the task's starting deliverable; the diamond at the right edge is the sealed test reward of the best submission. Click a run to look inside."),
+    el("div", { class: "grid" }, RUNS.map(r => el("div", { class: "card link", on: { click: () => { location.hash = "#/run/" + enc(r.name); } } },
+      el("h3", { class: r.live ? "live" : "" }, r.name), el("div", { class: "sub" }, `${r.title} · ${r.llm ? r.llm.model : ""}`),
+      climb([{ color: css("--s1"), r }], false),
+      el("div", { class: "kv" }, el("span", {}, "best val ", el("b", {}, f(r.state.best_reward))), el("span", {}, "test ", el("b", {}, f(r.test && r.test.test_reward))),
+         el("span", {}, el("b", {}, r.state.n_sub || 0), " submissions"), el("span", {}, `${f((r.state.elapsed_s || 0) / 60, 0)} of ${f(r.budget_min, 0)} min`), el("span", {}, stateOf(r)))))));
+}
+
+// ---------------------------------------------------------------- page: one run
+function evNode(e) {
+  const pre = s => s ? el("pre", {}, s) : null;
+  const head = (...k) => el("div", { class: "h" }, [`#${e.i}`, `${e.min} min`, ...k].filter(x => x !== "").map(x => x instanceof Node ? x : el("span", {}, x)));
+  if (e.ev === "llm") return el("div", { class: "ev llm", id: "ev" + e.i },
+    head(el("b", {}, "LLM"), `${f(e.latency_s, 0)} s`, `${e.usage.prompt.toLocaleString()} tokens in / ${e.usage.completion.toLocaleString()} out`,
+         e.finish === "length" ? el("span", { class: "err" }, "cut at the token limit") : "", e.calls.length ? "calls: " + e.calls.join(", ") : el("span", { class: "err" }, "no tool call")),
+    e.reasoning ? el("details", {}, el("summary", {}, `thinking (${e.reasoning.length.toLocaleString()} chars)`), pre(e.reasoning)) : null, e.content.trim() ? pre(e.content) : null);
+  if (e.ev === "tool") {
+    let a = e.arguments;
+    try { const o = JSON.parse(a); a = e.name === "bash" ? o.command + (o.timeout ? `\n# timeout ${o.timeout} s` : "") : Object.entries(o).map(([k, v]) => `${k}: ${v}`).join("\n"); } catch (x) { /* a malformed call: show it raw */ }
+    return el("div", { class: "ev tool" + (e.ok ? "" : " fail"), id: "ev" + e.i }, head(el("b", {}, e.name), `${f(e.seconds, 1)} s`, e.ok ? "" : el("span", { class: "err" }, "failed")),
+      pre(a), el("details", { open: e.output.length < 1500 ? "" : null }, el("summary", {}, `output (${e.output.length.toLocaleString()} chars)`), pre(e.output)));
+  }
+  if (e.ev === "submission") return el("div", { class: "ev submission", id: "ev" + e.i }, head(el("b", {}, `submission ${e.n}`), el("b", {}, "reward " + f(e.reward, 4)), `graded in ${e.grade_s} s`), e.note ? pre(e.note) : null);
+  const rest = Object.entries(e).filter(([k]) => !["i", "ev", "min"].includes(k)).map(([k, v]) => `${k}: ${v}`).join("\n");
+  return el("div", { class: "ev" + (e.ev === "tool_crash" || e.ev === "llm_error" ? " fail" : ""), id: "ev" + e.i }, head(el("b", {}, e.ev.replace("_", " "))), rest ? el("details", {}, el("summary", {}, "details"), pre(rest)) : null);
+}
+async function transcript(pane, name, start, jump) {
+  const page = Math.floor(start / 200) * 200, d = await get(`/api/events?name=${enc(name)}&start=${page}`);
+  const nav = () => el("div", { class: "legend" }, `events ${page}–${page + d.events.length - 1} of ${d.total}`,
+    page > 0 ? el("button", { on: { click: () => transcript(pane, name, page - 200) } }, "← earlier") : null,
+    d.next !== null ? el("button", { on: { click: () => transcript(pane, name, d.next) } }, "later →") : null,
+    el("button", { on: { click: () => transcript(pane, name, Math.max(0, d.total - 1)) } }, "latest"));
+  pane.replaceChildren(nav(), ...d.events.map(evNode), nav());
+  if (jump !== undefined && $("ev" + jump)) $("ev" + jump).scrollIntoView({ block: "center" });
+}
+function diffNode(text) {
+  const p = el("pre", { style: "max-height:none" });
+  for (const l of text.split("\n")) p.append(el("span", { class: l.startsWith("+") && !l.startsWith("+++") ? "add" : l.startsWith("-") && !l.startsWith("---") ? "del" : l.startsWith("@@") ? "hunk" : "" }, l + "\n"));
+  return p;
+}
+async function solution(pane, r, n, path) {  // the files of one submission, as they were graded
+  const d = await get(`/api/files?name=${enc(r.name)}&n=${n}`), show = path || d.files.find(p => p.endsWith(".py")) || d.files[0];
+  const text = show ? (await get(`/api/file?name=${enc(r.name)}&n=${n}&path=${enc(show)}`)).text : "(the output directory is empty)";
+  pane.replaceChildren(
+    el("div", { class: "files" }, el("span", { class: "dim" }, "submission"), r.subs.map(x => el("button", { class: x.n === n ? "on" : "", on: { click: () => solution(pane, r, x.n) } }, x.n + (x.n === r.state.best_sub ? " ★" : "")))),
+    el("div", { class: "files" }, el("span", { class: "dim" }, "output/"), d.files.map(p => el("button", { class: p === show ? "on" : "", on: { click: () => solution(pane, r, n, p) } }, p))),
+    el("pre", { style: "max-height:none" }, text),
+    el("details", {}, el("summary", {}, "what the grader said about this submission (validation split)"), el("pre", {}, d.feedback || "(nothing)")));
+}
+async function showTab(r, opt = {}) {
+  const pane = $("pane");
+  for (const b of document.querySelectorAll(".tabs button")) b.classList.toggle("on", b.dataset.tab === state.tab);
+  pane.replaceChildren(el("p", { class: "dim" }, "loading…"));
+  const none = () => pane.replaceChildren(el("p", { class: "dim" }, "No submissions yet."));
+  if (state.tab === "transcript") return transcript(pane, r.name, opt.event ?? Math.max(0, r.n_events - 1), opt.event);
+  if (state.tab === "solution") return r.subs.length ? solution(pane, r, opt.n || r.state.best_sub) : none();
+  if (state.tab === "diff") {
+    if (!r.subs.length) return none();
+    const [a, b] = opt.diff || [Math.max(0, r.state.best_sub - 1), r.state.best_sub];
+    const d = await get(`/api/diff?name=${enc(r.name)}&a=${a}&b=${b}`);
+    return pane.replaceChildren(el("p", {}, `Changes in the workspace from ${a ? "submission " + a : "the starting files"} to submission ${b}:`), diffNode(d.diff || "(no difference)"));
+  }
+  if (state.tab === "notes") return pane.replaceChildren(el("pre", { style: "max-height:none" }, (await get(`/api/file?name=${enc(r.name)}&what=notes`)).text));
+  const t = (await get("/api/tasks")).find(x => x.name === r.task);
+  pane.replaceChildren(el("pre", { style: "max-height:none" }, t ? t.instruction : "(the task folder is gone)"));
+}
+function viewRun(keepPane) {
+  const r = RUN, st = r.state, s = [{ color: css("--s1"), r }];
+  if (CMP) s.push({ color: css("--s2"), r: CMP });
+  const open = o => { state.tab = o.diff ? "diff" : o.n ? "solution" : "transcript"; showTab(r, o); $("pane").scrollIntoView(); };
+  const others = RUNS.filter(x => x.task === r.task && x.name !== r.name);
+  const top = el("div", { id: "top" },
+    el("p", {}, el("a", { href: "#/runs" }, "← all runs")),
+    el("h2", { class: r.live ? "live" : "" }, r.name),
+    el("p", {}, `${r.title} (tasks/${r.task}) · ${r.llm ? r.llm.model : "?"} · seed ${r.seed} · started ${r.started || "?"} · ${stateOf(r)} · one run is one seed`),
+    el("div", { class: "card" },
+       el("div", { class: "legend" }, CMP ? s.map(x => el("span", {}, el("span", { class: "key", style: `border-color:${x.color}` }), x.r.name)) : null,
+          others.length ? el("label", {}, "compare with ", el("select", { on: { change: ev => { state.cmp = ev.target.value; load(); } } },
+            el("option", { value: "" }, "–"), others.map(x => el("option", { value: x.name, selected: x.name === state.cmp ? "" : null }, x.name)))) : null),
+       climb(s, true, x => open({ event: x.event })),
+       el("div", { class: "kv" }, el("span", {}, "best val ", el("b", {}, f(st.best_reward, 4)), ` (submission ${st.best_sub ?? "–"})`),
+          el("span", {}, "sealed test ", el("b", {}, f(r.test && r.test.test_reward, 4))),
+          el("span", {}, "starting deliverable: val ", el("b", {}, f(r.start && r.start.val.reward, 4)), ", test ", el("b", {}, f(r.start && r.start.test.reward, 4))),
+          el("span", {}, el("b", {}, st.calls ?? 0), " LLM calls"), el("span", {}, `${f((st.prompt_tokens || 0) / 1e6, 2)}M tokens in, ${f((st.completion_tokens || 0) / 1e3, 0)}k out`),
+          el("span", {}, Object.entries(st.tools || {}).map(([k, v]) => `${k} ${v}`).join(", ")),
+          el("span", {}, `nudges ${st.nudges ?? 0} · malformed ${st.malformed ?? 0} · cut ${st.truncated ?? 0} · duplicate submits ${st.duplicates ?? 0} · compactions ${st.compactions ?? 0} · resumes ${st.resumes ?? 0}`))),
+    el("h2", {}, "What the agent was doing"),
+    el("p", {}, `${f((st.llm_s || 0) / 60, 1)} min in the LLM, ${f((st.sandbox_s || 0) / 60, 1)} min in its own commands, ${f((st.grade_s || 0) / 60, 1)} min in grading. ` +
+       "Triangles mark compactions and resumes (grey) and nudges, malformed or cut replies and errors (red). Click anything to open the transcript there."),
+    legend(Object.values(KIND).map(([c, n]) => [css(c), n, true])), el("div", { class: "card" }, timeline(r, i => open({ event: i }))),
+    el("h2", {}, "Context size"), el("p", {}, "Tokens in the conversation at each LLM call. A drop is a compaction: the agent summarised its work and carried on from the summary."),
+    el("div", { class: "card" }, ctxChart(r)),
+    el("h2", {}, "Submissions"),
+    r.subs.length ? el("div", { class: "scroll" }, el("table", {}, el("tr", {}, ["n", "min", "val reward", "best so far", "grading s", "the agent's note", ""].map((h, i) => el("th", { class: i < 5 ? "n" : "" }, h))),
+      r.subs.map(x => el("tr", {}, el("td", { class: "n" }, x.n + (x.n === st.best_sub ? " ★" : "")), el("td", { class: "n" }, x.min), el("td", { class: "n" }, f(x.reward, 4)), el("td", { class: "n" }, f(x.best, 4)),
+        el("td", { class: "n" }, x.grade_s), el("td", {}, x.note),
+        el("td", { style: "white-space:nowrap" }, el("button", { on: { click: () => open({ n: x.n }) } }, "files"), " ", el("button", { on: { click: () => open({ diff: [x.n - 1, x.n] }) } }, "diff"), " ",
+           el("button", { on: { click: () => open({ event: x.event }) } }, "transcript")))))) : el("p", { class: "dim" }, "No submissions yet."));
+  if (keepPane && $("top")) return $("top").replaceWith(top);  // a refresh keeps the tab the reader is in
+  $("view").replaceChildren(top, el("div", { class: "tabs" }, [["transcript", "transcript"], ["solution", "submitted files"], ["diff", "diff of the best submission"], ["notes", "NOTES.md"], ["instruction", "task instruction"]].map(([k, name]) =>
+    el("button", { "data-tab": k, on: { click: () => { state.tab = k; showTab(r); } } }, name))), el("div", { id: "pane" }));
+  showTab(r);
+}
+
+// ---------------------------------------------------------------- page: tasks (list, verify, new)
+async function viewTasks(msg) {
+  const ts = await get("/api/tasks");
+  const verify = async (t, btn, cell) => {
+    btn.disabled = true; cell.textContent = "verifying… (the first time this also builds the task's Python environment)";
+    try { await get("/api/verify", { task: t.name }); viewTasks(); } catch (e) { cell.replaceChildren(el("span", { class: "err" }, "failed: " + e.message + " (details in the terminal that runs dash.py)")); btn.disabled = false; }
+  };
+  const rows = ts.flatMap(t => {
+    const v = t.verify, cell = el("td", {}, v ? ["start", "reference"].filter(k => v[k]).map(k => `${k}: val ${f(v[k].val.reward, 4)} (${f(v[k].val.seconds, 0)} s), test ${f(v[k].test.reward, 4)} (${f(v[k].test.seconds, 0)} s)`).join(" · ") + ` · ${v.time.replace("T", " ")}` : el("span", { class: "dim" }, "not verified yet"));
+    const btn = el("button", { on: { click: () => verify(t, btn, cell) } }, "verify"), ins = el("tr", { hidden: "" }, el("td", { colspan: 5 }, el("pre", { style: "max-height:none" }, t.instruction)));
+    return [el("tr", {}, el("td", {}, el("b", {}, t.name), el("div", { class: "dim" }, t.title)), cell,
+      el("td", {}, t.runs.length ? t.runs.map(x => el("div", {}, el("a", { href: "#/run/" + enc(x.name) }, x.name), ` best val ${f(x.best)} (${x.n_sub ?? 0} submissions)`)) : el("span", { class: "dim" }, "no runs")),
+      el("td", {}, el("code", {}, `python run.py --task ${t.name} --budget-min 120`)),
+      el("td", { style: "white-space:nowrap" }, btn, " ", el("button", { on: { click: () => { ins.hidden = !ins.hidden; } } }, "instruction"))), ins];
+  });
+  const name = el("input", { placeholder: "name: lower-case letters, digits, - and _ (becomes the folder tasks/<name>/)" }), title = el("input", { placeholder: "title, e.g. Fast sorting of nearly sorted arrays" });
+  const text = el("textarea", { placeholder: "The instruction the agent will read (markdown): the problem, what to put in /app/output/, how it is graded.\nLeave it empty to start from the template's text." });
+  const out = el("div", {}, msg || "");
+  const create = async () => {
+    try {
+      const d = await get("/api/new_task", { name: name.value.trim(), title: title.value, instruction: text.value });
+      viewTasks(el("p", {}, el("b", {}, `Created ${d.created}/`), " as a copy of the template task, which works as it is. Make it yours by editing ", el("code", {}, "instruction.md"), ", ",
+        el("code", {}, "workspace/"), " (the agent's starting files; ", el("code", {}, "workspace/output/"), " is what gets graded), ", el("code", {}, "grader/grade.py"),
+        " with its hidden val and test data, and ", el("code", {}, "requirements.txt"), ". Then press verify above."));
+    } catch (e) { out.replaceChildren(el("span", { class: "err" }, e.message)); }
+  };
+  $("view").replaceChildren(el("h2", {}, "Tasks"),
+    el("p", {}, "Every folder under tasks/. Verify builds the task's environment and grades its starting deliverable (and its reference, if it has one) on the validation and the test split: it tells you that the task works, what reward an agent starts from, and how long one grading takes."),
+    el("div", { class: "scroll" }, el("table", {}, el("tr", {}, ["task", "last verification", "runs", "run it", ""].map(h => el("th", {}, h))), rows)),
+    el("h2", {}, "New task"), el("p", {}, "Creates tasks/<name>/ from task_template/: a tiny complete task (instruction, starting files, grader, hidden data) for you to edit. The README explains each file."),
+    el("div", { class: "card form" }, name, title, text, el("div", {}, el("button", { on: { click: create } }, "create task")), out));
+}
+
+// ---------------------------------------------------------------- routing and refresh
+async function load(soft) {
+  const [, view, name] = location.hash.split("/");
+  $("nav-runs").classList.toggle("on", view !== "tasks"); $("nav-tasks").classList.toggle("on", view === "tasks");
+  try {
+    if (view === "tasks") { if (!soft) await viewTasks(); return; }
+    RUNS = await get("/api/runs");
+    if (view === "run" && name) {
+      const n = decodeURIComponent(name);
+      if (state.run !== n) state.cmp = "";
+      RUN = await get("/api/run?name=" + enc(n));
+      CMP = state.cmp ? await get("/api/run?name=" + enc(state.cmp)) : null;
+      viewRun(soft && state.run === n);
+      state.run = n;
+    } else { state.run = null; viewRuns(); }
+    $("status").textContent = "updated " + new Date().toLocaleTimeString();
+  } catch (e) { $("status").textContent = "error: " + e.message; }
+}
+addEventListener("hashchange", () => { state.tab = "transcript"; load(); });
+setInterval(() => { if ($("auto").checked && !document.hidden) load(true); }, 10000);
+load();
+</script>
+</body>
+</html>

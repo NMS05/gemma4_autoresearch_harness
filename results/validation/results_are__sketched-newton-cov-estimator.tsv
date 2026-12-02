@@ -1,0 +1,29 @@
+n	elapsed_min	reward	best	ok	grade_s	commit	note
+1	5.4	0.427179	0.427179	1	164.9	21b39cbf3ad9	Empirical covariance of scaled iterates from the last 50k steps.
+2	10.0	0.480740	0.480740	1	160.7	92b6f149835f	Improved estimate of w^T Xi w using weighted least squares for the mean and a large window.
+3	14.4	0.475627	0.480740	1	160.9	2a601cfcc0ee	Refined WLS estimator for the projection of the limiting covariance.
+4	19.2	0.474966	0.480740	1	161.7	b1c4fc507a09	Empirical variance of (y_t - y_star)/sqrt(alpha_t) using a larger window.
+5	22.1	0.283877	0.480740	1	160.1	60cc2e0d0a7e	Improved estimate of x_star by using the last 5000 iterates, then computing the empirical covariance of z_t = (x_t - x_star)/sqrt(alpha_t).
+6	25.5	0.475396	0.480740	1	162.9	fd1889017573	Using a combination of a large window for variance estimation and a focused window for the mean (y_star) estimation.
+7	30.7	0.372062	0.480740	1	160.7	722c02082c19	Final attempt: balanced window for variance and a focused window for the mean to minimize bias.
+8	35.8	0.427177	0.480740	1	161.3	0e4ad5d3c171	Returning to a smaller window (50k) and using WLS for the mean and variance estimate.
+9	39.7	0.419095	0.480740	1	165.5	34a8edeb6f3d	Using second half of run for variance and last 20k for mean.
+10	44.2	0.480741	0.480741	1	165.9	ac2f5f2f2829	Using a weighted average for x_star and empirical covariance of scaled iterates.
+11	47.4	0.373640	0.480741	1	162.5	831885afb4ca	Using a larger window for covariance and a focused window for the mean.
+12	50.3	0.475614	0.480741	1	165.3	f0a8c59c1e7b	Increasing window size to 200k with weighted average for x_star.
+13	53.8	0.480746	0.480746	1	165.1	6e4d1c060e27	Using the empirical covariance of z_t = (x_t - mean(x)) / sqrt(alpha_t) over the last 100k iterates. This closely matches the approach of submission 10.
+14	56.7	0.460964	0.480746	1	165.3	a2a592596d38	Using a larger window for covariance estimation and a more stable x_star estimate.
+15	62.2	0.373640	0.480746	1	166.8	752ee91cbd2d	Final refined estimator with window size 200k and low-bias x_star estimate.
+16	65.1	0.480746	0.480746	1	162.9	626ff4d223d2	Reverting to the best performing version (Submission 13).
+17	68.1	0.475546	0.480746	1	165.7	429d6f292475	Increasing window size to 200k while maintaining the same mean and covariance estimation logic.
+18	72.1	0.480746	0.480746	1	164.5	14d76e553464	Final version based on the most successful empirical covariance estimator.
+19	75.5	0.178049	0.480746	1	164.1	d887db9f6cf9	Trying a very small window for x_star estimation to further reduce bias.
+20	78.9	0.475841	0.480746	1	163.9	977eb5b3ced1	Testing window size 110k.
+21	82.0	0.503139	0.503139	1	161.5	d7f98f3a6261	Testing window size 90k.
+22	84.8	0.491996	0.503139	1	164.3	fb8249cbb033	Testing window size 80k.
+23	87.7	0.493864	0.503139	1	162.9	7c77a1d99689	Testing window size 95k.
+24	91.2	0.503138	0.503139	1	163.5	6d67c4b7e9f8	Testing weighted average for x_star with window size 90k.
+25	94.2	0.493733	0.503139	1	163.5	2f18feac655b	Testing window size 85k.
+26	98.1	0.461551	0.503139	1	163.1	e60e2838f764	Testing window size 70k.
+27	101.7	0.492926	0.503139	1	161.9	40a31ac8b8af	Testing window size 88k.
+28	106.0	0.496778	0.503139	1	161.7	65f8dcbc5e3f	Testing window size 92k.

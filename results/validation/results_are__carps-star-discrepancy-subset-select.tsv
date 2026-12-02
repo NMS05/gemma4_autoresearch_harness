@@ -1,0 +1,20 @@
+n	elapsed_min	reward	best	ok	grade_s	commit	note
+1	7.7	0.619345	0.619345	1	62.3	f5476f494d21	Initial version with Halton sequence matching and random-swap hill climbing.
+2	21.4	0.628482	0.628482	1	60.1	e5bb021439a8	Targeted local search based on the point q that maximizes discrepancy.
+3	24.3	0.632823	0.632823	1	61.3	254b7f6e950c	Final submission: combination of Halton initial matching, targeted swaps for max discrepancy, and occasional random swaps to avoid local minima.
+4	28.6	0.635999	0.635999	1	62.1	766318dabef8	Final refined targeted search with multiple Halton starts and optimized d* calculations.
+5	32.7	0.635776	0.635999	1	63.5	c7047f9aa514	Further refined targeted search with more candidate testing and more Halton shifts.
+6	40.8	0.636681	0.636681	1	62.3	6d0cb59eba0f	Final refined targeted search with efficient discrepancy computation.
+7	47.7	0.636554	0.636681	1	63.3	95d28e6d18e8	Final submission with improved availability index management and refined targeted local search.
+8	53.1	0.635509	0.636681	1	63.3	1a4107846b7e	Final version: Halton sequence matching with targeted swaps based on the most discrepant box.
+9	57.0	0.630850	0.636681	1	64.9	1cc5c6177e95	Final refined version with Halton initialization, targeted local search based on max discrepancy, and efficient discrepancy computation.
+10	59.4	0.637023	0.637023	1	63.5	9567d28b8b32	Final check. Re-using the version from submission 6 as it had the best reward.
+11	66.0	0.636063	0.637023	1	63.1	ee30646ba557	Final refined targeted search with optimized candidate selection and increased Halton shifts.
+12	71.0	0.627724	0.637023	1	66.7	1a13b9b499b9	Final refined version using Halton matching and targeted hill-climbing based on the most discrepant anchored box.
+13	74.8	0.630516	0.637023	1	63.7	31673c69dc90	Final refined targeted local search with Halton sequence matching.
+14	82.6	0.627931	0.637023	1	65.7	e058e234901d	Final version with O(1) available index updates and targeted local search.
+15	111.7	0.574277	0.637023	1	63.7	408424d11271	Re-implementing the Halton matching + targeted local search approach with a grid-based d* estimation.
+16	113.7	0.569307	0.637023	1	59.9	732cf12a7d79	Implementing an exact d* calculation using 3D prefix sums to improve the quality of the hill-climbing process.
+17	115.5	0.571025	0.637023	1	62.3	6826de9d669d	Combining Halton matching with a fast grid-based hill climber for the final attempt.
+18	116.9	0.551808	0.637023	1	61.1	5df3c541062d	A simpler, faster implementation focusing on Halton initialization and random swaps with grid-based discrepancy estimation.
+19	118.5	0.550653	0.637023	1	59.1	ce30fb3563f4	Final attempt: Halton matching with a slightly larger grid and more shifts.

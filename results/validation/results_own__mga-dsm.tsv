@@ -1,0 +1,31 @@
+n	elapsed_min	reward	best	ok	grade_s	commit	note
+1	4.9	0.518483	0.518483	1	17.2	23dda534c854	Using Differential Evolution with an initial population seeded by random sampling and L-BFGS-B polishing.
+2	8.6	0.542160	0.542160	1	26.2	d32605894636	Using Differential Evolution with random sampling initialization, a time-based callback to stop the global search, and a final L-BFGS-B polishing step.
+3	10.6	0.624029	0.624029	1	26.2	01536a8d6e56	Improved initialization using Latin Hypercube Sampling for better space coverage, coupled with Differential Evolution and L-BFGS-B polishing.
+4	12.2	0.681664	0.681664	1	29.9	aa708337b092	Multi-start polishing from the top promising points found during the DE search.
+5	13.6	0.608800	0.681664	1	30.7	ad6d0ac8fed8	Final version: Latin Hypercube initialization, Differential Evolution for global search with a time-based callback, and multi-start L-BFGS-B polishing from top promising points.
+6	15.5	0.675433	0.681664	1	28.9	5f252416ce29	Minor tuning of Differential Evolution parameters (mutation and recombination) and ensuring efficient time allocation.
+7	18.0	0.430453	0.681664	1	21.0	e6629e8887bf	Heavy random sampling followed by multi-start L-BFGS-B polishing.
+8	22.6	0.679841	0.681664	1	30.3	dc5d36974130	Replaced Latin Hypercube with Sobol sequences for initialization, ensuring better space coverage and potentially better seeds for the global search and local polishing.
+9	30.1	0.587357	0.681664	1	30.5	8f1d8944a6f4	High-density Sobol sampling followed by extensive multi-start L-BFGS-B polishing.
+10	39.1	0.639560	0.681664	1	30.7	77f1d4ac338e	Sobol sampling followed by seeded Differential Evolution and multi-start L-BFGS-B polishing.
+11	45.6	0.563709	0.681664	1	22.8	b87aed2bd39e	Implemented Sobol initialization, Differential Evolution for global search, and diversity-aware multi-start L-BFGS-B polishing.
+12	51.8	0.708827	0.708827	1	30.7	6e0ed03caff5	Final submission using Sobol initialization, Differential Evolution, and multi-start L-BFGS-B polishing.
+13	62.8	0.579941	0.708827	1	30.7	79d1f8213bc4	Optimized the hybrid approach by increasing the size of initial Sobol sampling, using 'best2bin' strategy in Differential Evolution for improved exploration/exploitation balance, and maintaining a mul
+14	66.9	0.638514	0.708827	1	30.5	b657b9eaa2d6	Increased mutation range and recombination rate in DE to improve global exploration.
+15	71.2	0.583569	0.708827	1	30.3	761f2bd9a7f4	Switching to 'rand1bin' strategy in Differential Evolution and increasing Sobol sample count for better global exploration.
+16	74.4	0.549882	0.708827	1	30.3	0d8df1225c4e	Implementing high-density Sobol sampling followed by multi-start L-BFGS-B polishing, prioritizing a large number of initial seed evaluations for rugged landscapes.
+17	76.1	0.629377	0.708827	1	30.4	c8f7194c16e0	Final submission using the refined hybrid Sobol-DE-L-BFGS-B strategy.
+18	80.0	0.563906	0.708827	1	30.9	ceb70a1c0047	Final check of the hybrid Sobol-DE-L-BFGS-B solver.
+19	84.3	0.637600	0.708827	1	31.1	07936159ac7e	Final refined hybrid solver utilizing Sobol sampling, seeded Differential Evolution, and multi-start L-BFGS-B local polishing.
+20	86.2	0.622144	0.708827	1	30.3	a0202df1fc99	Final submission of the hybrid Sobol-DE-L-BFGS-B solver.
+21	89.9	0.674451	0.708827	1	28.7	dc2a3a091dc3	Implemented diversity-aware seed selection for L-BFGS-B polishing to better explore different basins of attraction.
+22	98.5	0.690547	0.708827	1	31.1	06399637221f	Ensured all candidates are copied to avoid reference issues and refined the return value to be strictly within bounds and finite.
+23	101.0	0.694808	0.708827	1	30.5	fada9204dfbf	Final cleanup and refinement of the Sobol-DE-L-BFGS-B hybrid solver.
+24	108.0	0.732905	0.732905	1	30.3	0c02b227b9ff	Final refined version of the hybrid Sobol-DE-L-BFGS-B solver.
+25	109.3	0.597961	0.732905	1	31.9	fdfe33a78558	Tuned DE mutation range and diversity threshold for better exploration.
+26	111.3	0.705337	0.732905	1	30.5	bb5d92cad79c	Final attempt with tuned pop_multiplier and sample_size.
+27	113.2	0.636082	0.732905	1	30.4	c139cfd6e70b	Increased Sobol sample size and adjusted local polishing iterations.
+28	115.7	0.732905	0.732905	1	30.1	e6394cc92c14	Restored the most successful configuration.
+29	117.8	0.627224	0.732905	1	32.3	3030d5ce3180	Final polish on hyperparameters to stabilize results.
+30	118.8	0.732905	0.732905	1	30.2	fe9827d52cc1	Final restore of the best performing configuration.

@@ -1,0 +1,2 @@
+# pip packages the agent's sandbox should have, one per line, pinned. Example:
+# numpy==2.5.2

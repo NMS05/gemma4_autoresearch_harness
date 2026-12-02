@@ -1,0 +1,30 @@
+# Reason: the candidate shares the grader's uid (Landlock, no uid drop); reap by PID namespace (all but self and ancestors) instead of by uid 1001.
+--- a/test_state.py
++++ b/test_state.py
+@@ -35,15 +35,18 @@
+ 
+ def _reap_agent_processes() -> None:
+     """Kill anything still running as the candidate uid, without shelling out."""
++    # arh: the candidate runs with our uid (Landlock, no uid drop), so kill every process in this grader
++    # sandbox's own PID namespace that is not this process or one of its ancestors.
++    keep, pid = {1}, os.getpid()
++    while pid > 1:
++        keep.add(pid)
++        pid = int(Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[1])
+     for entry in Path("/proc").iterdir():
+-        if not entry.name.isdigit():
+-            continue
+-        try:
+-            if entry.stat().st_uid != AGENT_UID:
+-                continue
+-            os.kill(int(entry.name), signal.SIGKILL)
+-        except (OSError, ValueError):
+-            continue
++        if entry.name.isdigit() and int(entry.name) not in keep:
++            try:
++                os.kill(int(entry.name), signal.SIGKILL)
++            except OSError:
++                pass
+ 
+ 
+ def _run_candidate(solution_dir: Path, inputs_path: Path, work_dir: Path) -> dict:

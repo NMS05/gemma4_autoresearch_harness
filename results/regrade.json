@@ -1,0 +1,134 @@
+[
+ {
+  "task": "carps",
+  "sub": 10,
+  "split": "val",
+  "main": 0.637023337593,
+  "lean": 0.637319483474,
+  "diff": 0.0002961458810000206,
+  "metric": 0.12780235398216322,
+  "seconds": 61.9,
+  "error": null
+ },
+ {
+  "task": "carps",
+  "sub": 10,
+  "split": "test",
+  "main": 0.687219941089,
+  "lean": 0.687414827714,
+  "diff": 0.00019488662500000142,
+  "metric": 0.11356169230009393,
+  "seconds": 60.2,
+  "error": null
+ },
+ {
+  "task": "causalpfn",
+  "sub": 28,
+  "split": "val",
+  "main": 0.322859227917,
+  "lean": 0.322859227917,
+  "diff": 0.0,
+  "metric": 1.863773007922065,
+  "seconds": 49.2,
+  "error": null
+ },
+ {
+  "task": "causalpfn",
+  "sub": 28,
+  "split": "test",
+  "main": 0.293562819682,
+  "lean": 0.293562819682,
+  "diff": 0.0,
+  "metric": 2.1366634813044025,
+  "seconds": 48.2,
+  "error": null
+ },
+ {
+  "task": "sketched-newton",
+  "sub": 21,
+  "split": "val",
+  "main": 0.503139249222,
+  "lean": 0.503139249222,
+  "diff": 0.0,
+  "metric": 0.012305818643151677,
+  "seconds": 165.5,
+  "error": null
+ },
+ {
+  "task": "sketched-newton",
+  "sub": 21,
+  "split": "test",
+  "main": 0.485063558296,
+  "lean": 0.485063558296,
+  "diff": 0.0,
+  "metric": 0.016724714044285115,
+  "seconds": 153.3,
+  "error": null
+ },
+ {
+  "task": "mga-trajectory",
+  "sub": 11,
+  "split": "val",
+  "main": 0.789774,
+  "lean": 0.788227,
+  "diff": -0.001546999999999965,
+  "metric": 0.8734796258738167,
+  "seconds": 46.5,
+  "error": null
+ },
+ {
+  "task": "mga-trajectory",
+  "sub": 11,
+  "split": "test",
+  "main": 0.868064,
+  "lean": 0.83303,
+  "diff": -0.0350339999999999,
+  "metric": 0.886912500839601,
+  "seconds": 48.7,
+  "error": null
+ },
+ {
+  "task": "mga-dsm",
+  "sub": 24,
+  "split": "val",
+  "main": 0.732905,
+  "lean": 0.732905,
+  "diff": 0.0,
+  "metric": 0.7153882873586732,
+  "seconds": 30.6,
+  "error": null
+ },
+ {
+  "task": "mga-dsm",
+  "sub": 24,
+  "split": "test",
+  "main": 0.624951,
+  "lean": 0.624951,
+  "diff": 0.0,
+  "metric": 0.57951391555234,
+  "seconds": 30.7,
+  "error": null
+ },
+ {
+  "task": "eqdisc",
+  "sub": 20,
+  "split": "val",
+  "main": 0.563732,
+  "lean": 0.563732,
+  "diff": 0.0,
+  "metric": 0.38260616068932274,
+  "seconds": 3.9,
+  "error": null
+ },
+ {
+  "task": "eqdisc",
+  "sub": 20,
+  "split": "test",
+  "main": 0.364002,
+  "lean": 0.364002,
+  "diff": 0.0,
+  "metric": 0.2933450937136464,
+  "seconds": 36.2,
+  "error": null
+ }
+]

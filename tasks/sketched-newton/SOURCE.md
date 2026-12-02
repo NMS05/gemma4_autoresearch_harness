@@ -1,0 +1,5 @@
+# Source
+
+This task is `sketched-newton-cov-estimator` from the AutoResearchExam benchmark (ARE; Ramesh et al., 2026), https://github.com/bespokelabsai/AutoResearchExam at commit `23c0d92e11af1dea821f972b5f0a739060958002`, licensed under the Apache License 2.0 (`../ARE-LICENSE`).
+
+The files were taken as follows. `instruction.md` is the upstream `instruction.md`. `workspace/` is `environment/app/`. `grader/tests/` is `environment/are-grader-ctx/` without its Dockerfiles and its `are/` server layer, with the patches in `patches/` applied. Each patch starts with a one-line reason. The patches replace the container's privilege drop to another user by Landlock confinement, because the grader runs inside an unprivileged bwrap sandbox here. They do not change the metric, the reward mapping, the time limits or the splits. `requirements.txt` lists the versions that were installed from the upstream requirement files. `env.json` holds the environment variables of the upstream agent image. The upstream `hints/` directory is not included. `grader/grade.py` is not part of ARE: it calls the upstream scripts through `are.py`.

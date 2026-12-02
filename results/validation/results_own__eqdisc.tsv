@@ -1,0 +1,45 @@
+n	elapsed_min	reward	best	ok	grade_s	commit	note
+1	11.8	0.309473	0.309473	1	2.6	8a4a862896bc	SINDy based approach with basic library of polynomials, trig and saturating terms.
+2	13.7	0.338619	0.338619	1	35.9	5bb8b3d3106d	Added more complex rational and Hill-type terms to the SINDy library and improved denoising.
+3	16.8	0.000000	0.338619	1	4.4	5c225733c838	Added cross-terms for rational functions, normalization, and improved denoising.
+4	17.1	0.222606	0.338619	1	4.4	465bd5ddd6af	Fixed shape mismatch in un-normalization.
+5	18.5	0.527098	0.527098	1	4.0	cfebb7f1931b	Re-introduced normalization with improved library and STLSQ sparsity.
+6	20.7	0.490300	0.527098	1	4.6	c37c1bd32f37	Added threshold selection for sparse regression and extended the library.
+7	23.3	0.145755	0.527098	1	4.6	64ba0ffbcd44	Increased smoothing window and expanded library to include cubic rational terms.
+8	26.9	0.238758	0.527098	1	5.0	c261e93d9757	Added lapped rational terms with multiple K values and normalization.
+9	29.1	0.456233	0.527098	1	37.5	4f5e5e4160fe	Final SINDy approach with normalization, sparsity-promoting regression, and an expanded library of polynomial, trigonometric, and rational terms.
+10	31.4	0.273440	0.527098	1	3.8	5a9ff8c56c1a	Refining threshold and library for stability.
+11	36.7	0.379312	0.527098	1	36.9	b4b212c48d01	Using cross-validation for threshold selection and normalized coordinates.
+12	44.1	0.057369	0.527098	1	4.6	949c869f18a0	Added multiple K values to the saturating terms to better capture Hill-type dynamics and used normalization for stability.
+13	46.0	0.249690	0.527098	1	4.2	29d69601a450	Expanding library to include more rational cross-terms and using standard SINDy normalization.
+14	49.7	0.249689	0.527098	1	3.8	b4546154dc20	Refined library and normalization strategy for better generalizability across different oscillating systems.
+15	53.2	0.174164	0.527098	1	2.2	24396231175f	Final submission attempt focusing on a robust SINDy approach with normalized states and a curated library.
+16	55.7	0.273459	0.527098	1	4.0	f3176c507768	Final refined SINDy model with a curated library and state normalization.
+17	59.3	0.174164	0.527098	1	4.0	705ad01f820b	Final submission using a robust SINDy framework with state normalization and a comprehensive library of polynomials, trig, and rational functions.
+18	62.5	0.273459	0.527098	1	3.2	1f3a86708ee7	Final refined SINDy model with state normalization and curated library.
+19	70.1	0.358194	0.527098	1	2.2	b562c3a070b5	Re-introducing normalization and expanded library with STLSQ.
+20	72.7	0.563732	0.563732	1	3.2	6369ae6646e4	Refined library and threshold selection for better stability.
+21	74.5	0.537812	0.563732	1	35.9	4dafc202d57e	Adding cross-rational terms and slightly adjusting lambda_reg for STLSQ.
+22	77.3	0.498036	0.563732	1	3.4	f10612dedfa0	Reverting to more stable library, granular threshold selection, and tighter clipping.
+23	79.2	0.373295	0.563732	1	2.4	6eb7a7b6b4ac	Reduced polynomial degree to 2 for better stability, kept normalization and threshold selection.
+24	80.6	0.446550	0.563732	1	37.4	d31df1d5cb34	Expanded rational library and added max_step to solve_ivp for better stability.
+25	84.4	0.491684	0.563732	1	35.9	8fe3f8de7c83	Final attempt: balanced library, normalization, and threshold selection.
+26	89.1	0.342188	0.563732	1	3.2	1d269f0e5e5d	Using library column normalization for better numerical stability in regression.
+27	91.2	0.521633	0.563732	1	3.2	f3d2bd37f26c	Finer threshold search grid for better model selection.
+28	93.0	0.412635	0.563732	1	4.4	83cd1d42fa16	Using leave-one-trajectory-out CV for threshold selection and a more comprehensive Hill-type library.
+29	94.0	0.389550	0.563732	1	35.9	e87f023a1179	Final attempt using multiple K values for rational terms to better capture Hill dynamics.
+30	96.1	0.191221	0.563732	1	35.5	556164c15acc	Searching over window size and threshold for better parameter tuning.
+31	97.4	0.547121	0.563732	1	3.2	020ccc004e01	Returning to the configuration that gave the best reward (submission 20).
+32	98.1	0.547121	0.563732	1	2.4	305cf9629b37	Final stability check with submission 20 parameters.
+33	99.1	0.547125	0.563732	1	3.4	256cd7c0a855	Final refinement with tighter clipping and best parameters.
+34	99.8	0.547121	0.563732	1	2.4	ce422187634f	Final stability check.
+35	100.9	0.329302	0.563732	1	38.1	b4fbbc1ee723	Final attempt: adding interaction terms back with LOO CV.
+36	103.4	0.458119	0.563732	1	35.9	f31440cda545	Final submission: optimized library and integration tolerances.
+37	105.0	0.547134	0.563732	1	3.4	b8c30e03f783	Final attempt with tighter clipping and higher integration precision.
+38	106.8	0.491684	0.563732	1	35.9	bebe113eb43b	Final stability check and submission.
+39	109.5	0.498033	0.563732	1	37.1	a24e5aca640d	Final tweak to denoising window size.
+40	112.0	0.097515	0.563732	1	2.4	e8a0b7d853f0	Refining clipping and threshold search for better stability.
+41	114.1	0.547121	0.563732	1	3.2	94081c53c63a	Final stable configuration based on submission 20.
+42	115.5	0.191693	0.563732	1	2.6	94c92492e68a	Final submission with a combination of interaction terms and robust STLSQ.
+43	116.7	0.547121	0.563732	1	2.4	3a750aebe0c5	Final stable delivery.
+44	118.3	0.458120	0.563732	1	35.9	0cfdada6bd18	Final model using optimized SINDy library, state normalization, and sparsity-promoting regression.

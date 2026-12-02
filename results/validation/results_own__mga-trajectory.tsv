@@ -1,0 +1,50 @@
+n	elapsed_min	reward	best	ok	grade_s	commit	note
+1	8.5	0.463987	0.463987	1	41.5	e3d7eacba5ab	Using Sobol sampling followed by Nelder-Mead refinement on top candidates.
+2	13.2	0.470520	0.470520	1	38.3	eecb17636323	Using Sobol sampling and Nelder-Mead refinement.
+3	17.0	0.616559	0.616559	1	37.7	fe788d6d6c6f	Combined L-BFGS-B and Nelder-Mead refinement on top Sobol candidates.
+4	18.5	0.717335	0.717335	1	44.1	bfbde93252b5	Multi-stage refinement: Sobol sampling -> L-BFGS-B -> Nelder-Mead.
+5	20.6	0.583754	0.717335	1	46.3	3e434efcfba3	Using Sobol sampling followed by a combination of Powell's and Nelder-Mead refinements.
+6	23.0	0.745966	0.745966	1	44.5	f5caeec57c88	Final submission: using Sobol sampling and mixed L-BFGS-B/Nelder-Mead refinement.
+7	29.2	0.521156	0.745966	1	48.5	6f05fec7be03	Focused on more extensive Sobol sampling and targeted L-BFGS-B/Nelder-Mead refinement.
+8	30.6	0.774854	0.774854	1	49.7	fde6e2b15ec9	Refining the L-BFGS-B and Nelder-Mead combination for better basin discovery.
+9	32.3	0.759166	0.774854	1	48.9	3c607dbb709a	Refining candidate sampling and polishing steps to optimize total delta-v within the time limit.
+10	34.0	0.788167	0.788167	1	47.9	a40aba058504	Scaling the candidate refinement phase to identify and polish more local minima.
+11	36.7	0.789774	0.789774	1	50.5	5aec45ddc304	Optimized the transition from Sobol sampling to L-BFGS-B and Nelder-Mead refinement.
+12	40.1	0.606688	0.789774	1	47.9	43fd3a18f74c	Balanced Sobol sampling and mixed L-BFGS-B/Nelder-Mead refinement.
+13	42.7	0.756079	0.789774	1	48.5	369c5f8dcc92	Refining L-BFGS-B and Nelder-Mead combination for better basin discovery.
+14	45.5	0.679127	0.789774	1	47.7	96b036d38dc8	Refining the balance between Sobol sampling and L-BFGS-B/Nelder-Mead local search.
+15	47.7	0.695125	0.789774	1	47.7	a2f6316ea98a	Final balance of Sobol sampling and L-BFGS-B/Nelder-Mead refinement.
+16	48.9	0.331964	0.789774	1	48.9	c8691d9a8b2e	Final strategy: prioritize extensive Sobol sampling and a single high-precision Nelder-Mead refinement on the best candidate.
+17	52.8	0.742301	0.789774	1	47.9	13bee6038d0c	Final attempt: tuning sampling and refinement budget.
+18	55.7	0.739291	0.789774	1	45.1	d67b75fb263d	Combining robust Sobol sampling with multi-stage L-BFGS-B and Nelder-Mead refinement.
+19	57.1	0.570106	0.789774	1	46.9	b61c39082510	Prioritize extensive Sobol sampling and robust Nelder-Mead refinement for the top candidates.
+20	59.4	0.572051	0.789774	1	49.1	7b26e205fa6c	Final attempt: optimizing the combination of Sobol sampling, L-BFGS-B basin identification, and Nelder-Mead refinement.
+21	61.8	0.715986	0.789774	1	45.1	71c9b7fbdbbc	Final robust hybrid solver: Sobol sampling + L-BFGS-B basin screening + Nelder-Mead polishing.
+22	63.5	0.693552	0.789774	1	49.9	b76e9b000362	Final hybrid approach: extensive Sobol sampling followed by two-stage local refinement (L-BFGS-B then Nelder-Mead).
+23	67.7	0.417733	0.789774	1	46.7	4ab94e87a200	Focus on maximizing Sobol sampling exploration and polishing only the most promising candidates.
+24	70.3	0.779241	0.789774	1	46.9	9fe7182c5b55	Final optimized hybrid solver: Sobol exploration, L-BFGS-B screening, and Nelder-Mead precision refinement.
+25	72.8	0.374447	0.789774	1	49.9	4cddbe70602f	Final submission with a balanced approach of Sobol sampling and hybrid L-BFGS-B/Nelder-Mead refinement.
+26	75.1	0.292364	0.789774	1	48.7	2bb1218a783b	Returning to a high-sampling approach with a single deep polish.
+27	77.0	0.642341	0.789774	1	47.9	3b682385d379	Refined sampling and local search for a robust final version.
+28	80.0	0.733128	0.789774	1	45.5	08fc66abcb29	Returning to the best-performing hybrid approach: Sobol sampling followed by L-BFGS-B screening and Nelder-Mead polishing.
+29	82.7	0.586141	0.789774	1	46.9	b502e42007b2	Final check of the hybrid Sobol/L-BFGS-B/Nelder-Mead solver.
+30	84.0	0.600270	0.789774	1	45.7	7308a8a6df8d	Returning to a version that previously performed well.
+31	88.1	0.709186	0.789774	1	50.5	8ad4ae233229	Final attempt at refining the L-BFGS-B and Nelder-Mead combination for maximum basin coverage.
+32	89.8	0.590798	0.789774	1	43.7	68cb7d23961e	Returning to a stable hybrid version.
+33	95.9	0.665029	0.789774	1	47.7	0212a9cdcdc1	Using Sobol sampling for exploration, L-BFGS-B for basin screening, and Nelder-Mead for final polishing.
+34	97.0	0.618030	0.789774	1	48.3	ff3bac74367c	Increased L-BFGS-B candidates for better basin coverage and reduced sampling time slightly.
+35	98.2	0.535021	0.789774	1	47.7	da5cb78f817b	Refined the hybrid approach by polishing multiple top candidates from L-BFGS-B with Nelder-Mead for better robustness.
+36	99.4	0.601572	0.789774	1	48.7	bb14476df9e3	Balanced Sobol sampling, L-BFGS-B screening, and Nelder-Mead polishing of the best candidates.
+37	100.8	0.382973	0.789774	1	49.3	360bcb17df3d	Returning to a stable hybrid configuration: robust Sobol sampling (8s), L-BFGS-B screening (top 10), and a final Nelder-Mead polish.
+38	102.5	0.481138	0.789774	1	47.5	189df48771f9	Returning to a refined hybrid strategy: 8s Sobol exploration, 12-candidate L-BFGS-B screening, and a final Nelder-Mead polish for high precision.
+39	103.8	0.339766	0.789774	1	52.3	cecc53e0c25e	Prioritize global exploration with 8.5s Sobol sampling, minimal L-BFGS-B screening, and a final high-precision Nelder-Mead polish.
+40	107.2	0.593899	0.789774	1	50.3	3a9bae185606	Final hybrid design: 7.5s Sobol exploration, L-BFGS-B basin screening for top 20 candidates, and high-precision Nelder-Mead polishing of the best refined candidates.
+41	108.7	0.538457	0.789774	1	46.3	d03855e1288e	Balanced approach with 7.2s Sobol sampling, 25 L-BFGS-B candidates for basin screening, and Nelder-Mead polishing of the best results.
+42	110.3	0.572068	0.789774	1	45.9	ebc214c68101	Final hybrid solver: Sobol exploration, L-BFGS-B basin screening, and multi-candidate Nelder-Mead polishing.
+43	111.5	0.670976	0.789774	1	47.7	d292bfbf9df0	Final refinement: Sobol sampling, L-BFGS-B for rapid basin screening, and high-precision Nelder-Mead polishing.
+44	114.0	0.523496	0.789774	1	49.3	d061e0c3131f	Final stable version: Sobol exploration (7.5s), L-BFGS-B screening (top 15), and a precision Nelder-Mead polish.
+45	115.2	0.356636	0.789774	1	47.7	555ba40c67e8	Final submission: Sobol sampling for global exploration, minimal L-BFGS-B screening, and Nelder-Mead precision polish.
+46	116.4	0.492112	0.789774	1	50.1	25803b4c25b7	Final submission attempt with balanced Sobol sampling and dual-stage local refinement.
+47	117.6	0.555854	0.789774	1	47.5	f31ade3fc425	Final stable hybrid configuration: Sobol exploration, L-BFGS-B screening, and a precision Nelder-Mead polish.
+48	118.7	0.429890	0.789774	1	46.7	07e9d2105e8e	Final robust hybrid solver with Sobol exploration and two-stage local refinement.
+49	119.9	0.553719	0.789774	1	49.9	edc6b9c8c372	Final stable hybrid solver: Sobol exploration, L-BFGS-B screening, and Nelder-Mead polishing.

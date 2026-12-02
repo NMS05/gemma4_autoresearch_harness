@@ -1,0 +1,38 @@
+[
+  {"type": "function", "function": {
+    "name": "bash",
+    "description": "Run a shell command with bash in a fresh sandbox, working directory {mount}. Returns the exit code, stdout and stderr. No network; files persist only under {mount}.",
+    "parameters": {"type": "object", "properties": {
+      "command": {"type": "string", "description": "The shell command."},
+      "timeout": {"type": "integer", "description": "Seconds before the command is killed (default 300, at most 600)."}},
+      "required": ["command"]}}},
+  {"type": "function", "function": {
+    "name": "read_file",
+    "description": "Read a text file in the workspace, with line numbers.",
+    "parameters": {"type": "object", "properties": {
+      "path": {"type": "string", "description": "Absolute path under {mount}, or a path relative to it."},
+      "offset": {"type": "integer", "description": "First line to show, 1-based (default 1)."},
+      "limit": {"type": "integer", "description": "Number of lines to show (default 400)."}},
+      "required": ["path"]}}},
+  {"type": "function", "function": {
+    "name": "write_file",
+    "description": "Write a text file in the workspace, replacing it if it exists. Parent directories are created.",
+    "parameters": {"type": "object", "properties": {
+      "path": {"type": "string", "description": "Absolute path under {mount}, or a path relative to it."},
+      "content": {"type": "string", "description": "The full file content."}},
+      "required": ["path", "content"]}}},
+  {"type": "function", "function": {
+    "name": "edit_file",
+    "description": "Replace old_text with new_text in a workspace file. old_text must occur exactly once in the file.",
+    "parameters": {"type": "object", "properties": {
+      "path": {"type": "string", "description": "Absolute path under {mount}, or a path relative to it."},
+      "old_text": {"type": "string", "description": "Exact text to replace, including whitespace."},
+      "new_text": {"type": "string", "description": "Replacement text."}},
+      "required": ["path", "old_text", "new_text"]}}},
+  {"type": "function", "function": {
+    "name": "submit",
+    "description": "Grade a snapshot of your current deliverable on the validation split. Returns the grader's output, this submission's reward and your best reward so far. Takes as long as the grader needs.",
+    "parameters": {"type": "object", "properties": {
+      "note": {"type": "string", "description": "A short description of what this submission changes."}},
+      "required": ["note"]}}}
+]

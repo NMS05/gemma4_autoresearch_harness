@@ -1,0 +1,12 @@
+# what a run writes (transcripts, workspaces, submissions, sealed test rewards)
+runs/
+# built on first use: the sandbox Python (.python/) and each task's Python with its packages (tasks/*/.python/)
+.python/
+# local result of `python tasks.py verify`
+tasks/*/.verify.json
+__pycache__/
+*.pyc
+# the test splits of the six tasks are withheld from the repository (README, Test splits; checksums in tasks/TEST_SPLITS.sha256)
+tasks/*/grader/tests/hidden_data/final/
+# the test-split archive for a GitHub release (README, Test splits); not part of the repository
+release/
